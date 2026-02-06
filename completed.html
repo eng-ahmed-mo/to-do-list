@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List | Completed</title>
+
+    <link rel="stylesheet" href="./resources/styles/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf/notyf.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/notyf/notyf.min.js"></script>
+</head>
+
+<body>
+    <h1 class="glass title-header-mobile">Todo List</h1>
+    <header class="header-desktop flex-between">
+        <h2 class="glass">Todo List</h2>
+        <nav class="glass flex">
+            <a href="index.html">Today</a>
+            <a href="upcoming.html">Upcoming</a>
+            <a href="completed.html" class="active">Completed</a>
+        </nav>
+
+        <button onclick="UIformPopupAddTask()" class="glass">Add Task</button>
+    </header>
+
+    <header class="header-mobile">
+        <nav class="flex">
+            <ul>
+                <li>
+                    <a href="index.html">
+                        <span>
+                            <img src="https://img.icons8.com/?size=100&id=1074&format=png&color=000000"
+                                alt="icon today">
+                        </span>
+                        <span>Today</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="upcoming.html">
+                        <span>
+                            <img src="https://img.icons8.com/?size=100&id=25167&format=png&color=000000"
+                                alt="icon Upcoming">
+                        </span>
+                        <span>Upcoming</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="completed.html">
+                        <span>
+                            <img src="https://img.icons8.com/?size=100&id=62901&format=png&color=000000"
+                                alt="icon Completed">
+                        </span>
+                        <span>Completed</span>
+                    </a>
+                </li>
+                <li>
+                    <button onclick="UIformPopupAddTask()" class="">
+                        <span>
+                            <img src="https://img.icons8.com/?size=100&id=GlTdJzFYfVzw&format=png&color=000000"
+                                alt="icon add">
+                        </span>
+                        <span>Add Task</span>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="tasks-section">
+
+            <div class="tasks-list flex-col completed">
+
+            </div>
+
+        </section>
+
+        <section class="form-popup-section flex">
+
+            <form class="form-popup" onsubmit="return false">
+                <div class="form-popup-header flex-between">
+                    <h2 class="form-popup-title">title header</h2>
+                    <span class="close-form-popup" onclick="formPopupDeactive()">
+                        <img src="https://img.icons8.com/?size=100&id=46&format=png&color=000000" alt="icon add">
+                    </span>
+                </div>
+                <input type="text" placeholder="Task title" class="task-title">
+                <textarea name="" class="task-description" placeholder="Task description"></textarea>
+                <input type="date" class="task-date">
+                <button type="button" class="add-task-btn" onclick="formSubmitAddTask()">Add Task</button>
+                <button type="button" class="edit-task-btn">Edit Task</button>
+            </form>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Todo List. All rights reserved.</p>
+    </footer>
+
+    <script src="./resources/scripts/dom.js"></script>
+    <script src="./resources/scripts/logic.js"></script>
+</body>
+
+</html>
