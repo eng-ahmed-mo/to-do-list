@@ -5,6 +5,7 @@ let taskDate = document.querySelector('.task-date');
 let addTaskBtn = document.querySelector('.add-task-btn');
 let editTaskBtn = document.querySelector('.edit-task-btn');
 let closeFormPopupBtn = document.querySelector('.close-form-popup');
+let formPopup = document.querySelector('.form-popup');
 let formTitleHeader = document.querySelector('.form-popup-title');
 let formPopupSection = document.querySelector('.form-popup-section');
 let today = document.querySelector('.today');
