@@ -4,7 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Todo List | Today</title>
+    <link rel="icon" type="image/png" href="https://media.istockphoto.com/id/1356820159/vector/checkmark-on-a-white-background-blue-color-vector.jpg?s=612x612&w=0&k=20&c=M0TCzFHPaPS8DY6LcpPpq1h-xzRtTAVWHSeV3fZ7X0E=">
+    <title>Todo List</title>
+
 
     <link rel="stylesheet" href="./resources/styles/style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf/notyf.min.css">
@@ -69,18 +71,58 @@
     </header>
 
     <main>
+
         <section class="tasks-section">
 
-            <ul class="tasks-list flex-col today">
-            </ul>
+            <div class="tasks-list flex-col today">
 
+            </div>
+
+        </section>
+
+        <section class="popup-overlay-section flex">
+            <div class="task-popup">
+                <div class="task-popup-header flex-between">
+                    <h2>Review Task</h2>
+                    <span class="close-popup" onclick="formPopupDeactive()">
+                        <img src="https://img.icons8.com/?size=100&id=46&format=png&color=000000" alt="icon add">
+                    </span>
+                </div>
+
+                <div class="task-popup-content">
+                    <div class="popup-title-content">
+                        <h3>Title:</h3>
+                        <h4 class="popup-title"></h4>
+                    </div>
+
+                    <div class="popup-description-content">
+                        <h3>Description:</h3>
+                        <p class="popup-description"></p>
+                    </div>
+
+                    <div class="popup-date-content">
+                        <h3>Date:</h3>
+                        <p class="popup-date"></p>
+                    </div>
+
+                    <div class="popup-status-content">
+                        <h3>Status:</h3>
+                        <p class="popup-status"></p>
+                    </div>
+                </div>
+
+                <div class="popup-buttons-content">
+                    <button class="popup-edit-btn">Edit</button>
+                    <button class="popup-delete-btn">Delete</button>
+                </div>
+            </div>
         </section>
 
         <section class="form-popup-section flex">
 
             <form class="form-popup" onsubmit="return false">
                 <div class="form-popup-header flex-between">
-                    <h2 class="form-popup-title">title header</h2>
+                    <h2 class="form-popup-title"></h2>
                     <span class="close-form-popup" onclick="formPopupDeactive()">
                         <img src="https://img.icons8.com/?size=100&id=46&format=png&color=000000" alt="icon add">
                     </span>

@@ -12,6 +12,10 @@ let upcoming = document.querySelector('.upcoming');
 let completed = document.querySelector('.completed');
 let tasksListSection = document.querySelector('.tasks-list');
 let MenuActionsBtns = document.querySelector('.menu-actions-btns');
+let popupOverlaySection = document.querySelector('.popup-overlay-section');
+let taskPopup = document.querySelector('.task-popup');
+let popupEditBtn = taskPopup.querySelector('.popup-edit-btn');
+let popupDeleteBtn = taskPopup.querySelector('.popup-delete-btn');
 
 
 // ================== render tasks ==================
@@ -34,11 +38,10 @@ function renderTasks() {
         tasksListSection.innerHTML += `
         <li class="task glass flex-between" data-id="${task.id}">
                 <input type="checkbox" class="task-checkbox" ${task.completed ? 'checked' : ''} onchange="completedTask(${task.id})">
-                <div class="task-content">
-                    <h2>${task.title}</h2>
-                    <p>${task.description}</p>
+                <div class="task-content" onclick="UIpopupTask(${task.id})">
+                    <h2 class="clamp-1">${task.title}</h2>
+                    <p class="clamp-1">${task.description}</p>
                 </div>
-                <span>${task.date}</span>
                 <div class="task-actions-desktop">
                     <button class="delete-task-btn glass" onclick="deleteTask(${task.id})">Delete</button>
                     <button class="edit-task-btn glass" onclick="UIformPopupEditTask(${task.id})">Edit</button>

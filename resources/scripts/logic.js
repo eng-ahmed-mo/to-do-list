@@ -65,6 +65,7 @@ function formPopupActive() {
 
 function formPopupDeactive() {
     formPopupSection.classList.remove('active');
+    popupOverlaySection.classList.remove('active');
 }
 
 
@@ -153,6 +154,7 @@ function deleteTask(taskId) {
     saveTaskLocalStorage();
     renderTasks();
     notyf.success('Task deleted successfully');
+    popupOverlaySection.classList.remove('active');
 }
 
 
@@ -172,4 +174,22 @@ function completedTask(taskId) {
     })
     saveTaskLocalStorage();
     renderTasks();
+}
+
+
+// ================== popup task functions ==================
+
+function UIpopupTask(taskId) {
+    popupOverlaySection.classList.add('active');
+
+    arrTasks.forEach(task => {
+        if (task.id === taskId) {
+            taskPopup.querySelector('.popup-title').textContent = task.title;
+            taskPopup.querySelector('.popup-description').textContent = task.description;
+            taskPopup.querySelector('.popup-date').textContent = task.date;
+            taskPopup.querySelector('.popup-status').textContent = task.completed ? 'Completed' : 'Pending';
+            popupEditBtn.onclick = () => UIformPopupEditTask(taskId);
+            popupDeleteBtn.onclick = () => deleteTask(taskId);
+        }
+    })
 }
